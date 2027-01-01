@@ -18,6 +18,7 @@ npm test
 
 ## MVP
 
+- English (default) and Russian interface languages, switchable at any time and remembered in the browser. Verb translations remain Russian.
 - 10, 20, or 30 randomly selected verbs with no duplicates within a quiz.
 - One of the four fields is provided as a hint. Recall the remaining three.
 - Mistakes are revealed at the end of the quiz. Unfamiliar verbs can be skipped.
@@ -32,7 +33,9 @@ npm test
 - `src/verbs.js` — verb dictionary with accepted answers.
 - `src/quiz.js` — quiz generation and scoring.
 - `src/app.js` — user interface and quiz state.
+- `src/i18n.js` — interface translations and language selection defaults.
 - `tests/quiz.test.js` — automated tests for quiz logic.
+- `tests/i18n.test.js` — automated tests for language defaults and translation coverage.
 
 ## GitHub Desktop and GitHub Pages
 

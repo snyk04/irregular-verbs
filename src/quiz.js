@@ -1,10 +1,10 @@
 import { verbs } from './verbs.js';
 
 export const fields = [
-  { label: 'V1', name: 'Infinitive', placeholder: 'Первая форма' },
-  { label: 'V2', name: 'Past Simple', placeholder: 'Вторая форма' },
-  { label: 'V3', name: 'Past Participle', placeholder: 'Третья форма' },
-  { label: 'RU', name: 'Перевод', placeholder: 'Перевод на русский' },
+  { label: 'V1' },
+  { label: 'V2' },
+  { label: 'V3' },
+  { label: 'RU' },
 ];
 
 export function normalize(value) {
