@@ -20,7 +20,7 @@ npm test
 
 - English (default) and Russian interface languages, switchable at any time and remembered in the browser. Verb translations remain Russian.
 - 10, 20, or 30 randomly selected verbs with no duplicates within a quiz.
-- One of the four fields is provided as a hint. Recall the remaining three.
+- Two quiz modes: Standard (default), which always provides V1, and Random, which provides an unambiguous hint from V1, V2, V3, or the translation. Recall the remaining three fields in either mode.
 - Mistakes are revealed at the end of the quiz. Unfamiliar verbs can be skipped.
 - Results include the percentage of correct fields, the number of fully correct verbs, and a breakdown of answers.
 - Predefined translation synonyms and common verb form variants are accepted.

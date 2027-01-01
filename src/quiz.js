@@ -7,6 +7,9 @@ export const fields = [
   { label: 'RU' },
 ];
 
+export const quizModes = ['standard', 'random'];
+export const defaultMode = 'standard';
+
 export function normalize(value) {
   return String(value ?? '').normalize('NFC').toLowerCase().trim().replace(/ё/g, 'е').replace(/\s+/g, ' ');
 }
@@ -30,11 +33,13 @@ export function shuffled(items, random = Math.random) {
   return result;
 }
 
-export function createQuiz(count, random = Math.random) {
+export function createQuiz(count, mode = defaultMode, random = Math.random) {
   if (!Number.isInteger(count) || count < 1 || count > verbs.length) throw new RangeError('Invalid quiz length');
+  if (!quizModes.includes(mode)) throw new RangeError('Invalid quiz mode');
+  const selected = shuffled(verbs, random).slice(0, count);
+  if (mode === 'standard') return selected.map(verb => ({ verb, clue: 0 }));
   // A single clue must identify the expected verb. Avoid ambiguous translations,
   // e.g. "делать" for both make and do, even when listed as alternate meanings.
-  const selected = shuffled(verbs, random).slice(0, count);
   return selected.map(verb => {
     const possible = fields.map((_, i) => i).filter(i =>
       !verbs.some(other => other !== verb && other[i].some(value => normalize(value) === normalize(verb[i][0])))

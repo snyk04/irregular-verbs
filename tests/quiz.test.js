@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { verbs } from '../src/verbs.js';
-import { createQuiz, grade, isCorrect, normalize, summarize } from '../src/quiz.js';
+import { createQuiz, defaultMode, grade, isCorrect, normalize, summarize } from '../src/quiz.js';
 
 test('dictionary has unique verbs and four populated fields', () => {
   assert.equal(new Set(verbs.map(v => v[0][0])).size, verbs.length);
@@ -15,7 +15,7 @@ test('dictionary has unique verbs and four populated fields', () => {
 test('random tests contain unique verbs and an unambiguous clue', () => {
   for (const size of [10, 20, 30, verbs.length]) {
     for (let run = 0; run < 12; run++) {
-      const questions = createQuiz(size);
+      const questions = createQuiz(size, 'random');
       assert.equal(questions.length, size);
       assert.equal(new Set(questions.map(q => q.verb)).size, size);
       for (const q of questions) {
@@ -24,6 +24,27 @@ test('random tests contain unique verbs and an unambiguous clue', () => {
       }
     }
   }
+});
+
+test('standard is the default mode and always provides V1', () => {
+  assert.equal(defaultMode, 'standard');
+  for (const size of [10, 20, 30, verbs.length]) {
+    const questions = createQuiz(size);
+    assert.equal(questions.length, size);
+    assert.equal(new Set(questions.map(q => q.verb)).size, size);
+    assert.ok(questions.every(q => q.clue === 0));
+    assert.deepEqual(questions.map(q => q.clue), createQuiz(size, 'standard').map(q => q.clue));
+  }
+});
+
+test('random mode can provide any of the four fields', () => {
+  const clues = new Set([0, 0.3, 0.6, 0.9].flatMap(value =>
+    createQuiz(verbs.length, 'random', () => value).map(q => q.clue)));
+  assert.deepEqual([...clues].sort(), [0, 1, 2, 3]);
+});
+
+test('invalid quiz modes are rejected', () => {
+  assert.throws(() => createQuiz(10, 'unknown'), RangeError);
 });
 
 test('answer comparison accepts case, whitespace, alternatives and yo', () => {

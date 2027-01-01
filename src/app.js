@@ -1,5 +1,5 @@
 import { verbs } from './verbs.js';
-import { fields, createQuiz, grade, summarize } from './quiz.js';
+import { fields, createQuiz, grade, summarize, quizModes, defaultMode } from './quiz.js';
 import { translations, resolveLanguage, languageKey, defaultLanguage } from './i18n.js';
 
 const app = document.querySelector('#app');
@@ -13,6 +13,7 @@ try {
 let t = translations[language];
 let screen = 'menu';
 let count = 10;
+let mode = defaultMode;
 let questions = [];
 let results = [];
 let cursor = 0;
@@ -65,8 +66,12 @@ function menu() {
       <section class="panel setup" aria-labelledby="setup-title">
         <div class="panel-icon" aria-hidden="true">↗</div>
         <h2 id="setup-title">${t.setupTitle}</h2>
-        <p>${t.setupDescription}</p>
-        <div class="choice-grid" role="group" aria-label="${t.countLabel}">
+        <div class="setup-label" id="mode-label">${t.modeLabel}</div>
+        <div class="mode-grid" role="group" aria-labelledby="mode-label">
+          ${quizModes.map(value => `<button type="button" class="choice mode-choice ${mode === value ? 'selected' : ''}" data-mode="${value}" aria-pressed="${mode === value}"><strong>${t.modes[value].name}</strong><span>${t.modes[value].description}</span></button>`).join('')}
+        </div>
+        <div class="setup-label" id="count-label">${t.countLabel}</div>
+        <div class="choice-grid" role="group" aria-labelledby="count-label">
           ${[10, 20, 30].map(n => `<button type="button" class="choice ${count === n ? 'selected' : ''}" data-count="${n}" aria-pressed="${count === n}"><strong>${n}</strong><span>${t.countNames[n]}</span></button>`).join('')}
         </div>
         <button class="primary" id="start">${t.start} ${arrow}</button>
@@ -78,6 +83,14 @@ function menu() {
       <div><strong>${t.threeForms}</strong><span>${t.formsDescription}</span></div>
       <div><strong>${t.noTimer}</strong><span>${t.ownPace}</span></div>
     </section>`;
+  app.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => {
+    mode = button.dataset.mode;
+    app.querySelectorAll('[data-mode]').forEach(option => {
+      const selected = option.dataset.mode === mode;
+      option.classList.toggle('selected', selected);
+      option.setAttribute('aria-pressed', String(selected));
+    });
+  }));
   app.querySelectorAll('[data-count]').forEach(button => button.addEventListener('click', () => {
     count = Number(button.dataset.count);
     app.querySelectorAll('[data-count]').forEach(option => {
@@ -90,7 +103,7 @@ function menu() {
 }
 
 function start() {
-  questions = createQuiz(count);
+  questions = createQuiz(count, mode);
   results = [];
   cursor = 0;
   question();
