@@ -1,42 +1,45 @@
 # Verb Lab — Irregular Verbs
 
-Минималистичный тренажёр английских неправильных глаголов: V1, V2, V3 и перевод на русский.
+A minimalist practice tool for English irregular verbs: V1, V2, V3, and Russian translations.
 
-## Запуск
+## Getting Started
 
-Python 3 и Node.js нужны только для локального запуска и тестов. Зависимостей нет.
+Python 3 and Node.js are only required for local development and testing. There are no dependencies.
 
 ```sh
 npm start
 ```
 
-Откройте http://localhost:8000. Для остановки сервера — Ctrl+C.
+Open http://localhost:8000. Press Ctrl+C to stop the server.
 
 ```sh
 npm test
 ```
 
 ## MVP
-- 10, 20 или 30 случайных глаголов без повторов в одном тесте.
-- Одна подсказка из четырёх полей, остальные три нужно вспомнить.
-- Ошибки видны по завершении. Можно пропустить незнакомый глагол.
-- Результат: доля правильных полей, число полностью правильных глаголов, разбор ответов.
-- Принимаются заранее заданные синонимы перевода и распространённые варианты форм.
-- Данные и состояние работают в браузере без регистрации или сервера. Незавершённая сессия не сохраняется при перезагрузке.
 
-## Структура
-- `index.html` — HTML-оболочка.
-- `styles.css` — адаптивное оформление.
-- `src/verbs.js` — словарь с допустимыми ответами.
-- `src/quiz.js` — генерация и оценивание.
-- `src/app.js` — интерфейс и состояние теста.
-- `tests/quiz.test.js` — автоматические тесты логики.
+- 10, 20, or 30 randomly selected verbs with no duplicates within a quiz.
+- One of the four fields is provided as a hint. Recall the remaining three.
+- Mistakes are revealed at the end of the quiz. Unfamiliar verbs can be skipped.
+- Results include the percentage of correct fields, the number of fully correct verbs, and a breakdown of answers.
+- Predefined translation synonyms and common verb form variants are accepted.
+- All data and quiz state are handled in the browser, with no registration or backend required. Unfinished sessions are not preserved on page reload.
 
-## GitHub Desktop и GitHub Pages
-1. Если папка ещё не Git-репозиторий, выполните в ней `git init -b main`, либо создайте репозиторий в GitHub Desktop с этой папкой как корнем.
-2. В GitHub Desktop добавьте локальный репозиторий и сделайте первый коммит.
-3. Нажмите Publish repository. Для бесплатного GitHub Pages используйте публичный репозиторий.
-4. На GitHub откройте Settings → Pages → Build and deployment → Deploy from a branch.
-5. Выберите main и /(root), затем Save.
+## Project Structure
 
-Статические файлы готовы к публикации без сборки. Все пути относительные, поэтому приложение работает и в подпапке GitHub Pages.
+- `index.html` — HTML shell.
+- `styles.css` — responsive styling.
+- `src/verbs.js` — verb dictionary with accepted answers.
+- `src/quiz.js` — quiz generation and scoring.
+- `src/app.js` — user interface and quiz state.
+- `tests/quiz.test.js` — automated tests for quiz logic.
+
+## GitHub Desktop and GitHub Pages
+
+1. If the folder is not already a Git repository, run `git init -b main` inside it or create a repository in GitHub Desktop using this folder as its root.
+2. Add the local repository to GitHub Desktop and make the initial commit.
+3. Click Publish repository. Use a public repository for free GitHub Pages hosting.
+4. On GitHub, go to Settings → Pages → Build and deployment → Deploy from a branch.
+5. Select main and /(root), then click Save.
+
+The static files are ready to publish without a build step. All paths are relative, so the application also works when hosted in a GitHub Pages subdirectory.
